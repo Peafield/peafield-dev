@@ -63,7 +63,7 @@ const Intro = () => {
             📚️
           </motion.div>
           <p className="ml-2">
-            <em>Building Spines (coming soon)</em>
+            <em>Building Balb: Borrow and Lend Books (coming soon)</em>
           </p>
         </div>
         <div className="prose dark:prose-invert flex items-center mb-8">
@@ -91,7 +91,7 @@ const Intro = () => {
           working on a large variety of projects all at once.
         </p>
         <p>
-          I’m busy working on Spines: a platform to share your home library with
+          I’m busy working on Balb: a platform to share your home library with
           friends and family.
         </p>
         <p>
