@@ -16,7 +16,7 @@ export default async function EditNotePage({
   // Page-level auth guard, before any data access — the layout is not a
   // security boundary in the App Router.
   const session = await auth();
-  if (!session) return null;
+  if (!session?.user) return null;
   const { slug } = await params;
   if (!/^[a-z0-9-]+$/.test(slug)) notFound();
   const { raw } = await getGithubClient().getNoteSource(slug);

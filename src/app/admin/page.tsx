@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { auth } from "@/auth";
 import Container from "@/components/Container";
+import AdminNav from "@/components/admin/AdminNav";
 import { getGithubClient } from "@/lib/github";
 import { deleteNote } from "./actions";
 
@@ -17,6 +18,7 @@ export default async function AdminListPage() {
   return (
     <Container>
       <div className="flex flex-col gap-6 py-8 font-openSans">
+        <AdminNav active="notes" />
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-medium">Notes</h1>
           <Link href="/admin/new" className="rounded bg-terminal px-3 py-1.5 text-black">

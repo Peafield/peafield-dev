@@ -1,6 +1,9 @@
 "use client";
 
-import { submitContactForm } from "@/app/contact/actions";
+import {
+  type SubmitContactFormState,
+  submitContactForm,
+} from "@/app/contact/actions";
 import {
   buttonVariants,
   containerVariants,
@@ -8,11 +11,18 @@ import {
   itemVariants,
 } from "@/constants/constants";
 import { AnimatePresence, motion } from "framer-motion";
-import { useActionState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import DOMPurify from "isomorphic-dompurify";
+import TurnstileWidget from "@/components/contact/TurnstileWidget";
+import { HONEYPOT_FIELD, STARTED_AT_FIELD } from "@/lib/spam";
 
-const ContactForm = () => {
-  const initialState = {
+type ContactFormProps = {
+  /** Cloudflare Turnstile site key; read at request time by the page. */
+  turnstileSiteKey?: string;
+};
+
+const ContactForm = ({ turnstileSiteKey }: ContactFormProps) => {
+  const initialState: SubmitContactFormState = {
     errors: {},
     values: {
       name: "",
@@ -26,6 +36,15 @@ const ContactForm = () => {
     initialState
   );
 
+  // When the form became usable, for the minimum-fill-time bot check. Set on
+  // the client after mount (not during render) to avoid a hydration mismatch,
+  // and restarted after each submission.
+  const [startedAt, setStartedAt] = useState("");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: restart per submission
+  useEffect(() => {
+    setStartedAt(String(Date.now()));
+  }, [state]);
+
   return (
     <motion.div variants={containerVariants} initial="hidden" animate="visible">
       <form
@@ -36,6 +55,22 @@ const ContactForm = () => {
         <motion.div variants={itemVariants} className="text-start">
           <h1 className="font-openSans font-bold text-lg">Ask me anything</h1>
         </motion.div>
+        {/* Honeypot: hidden from people and screen readers, tempting to bots. */}
+        <div
+          aria-hidden="true"
+          className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        >
+          <label htmlFor={HONEYPOT_FIELD}>Leave this field empty</label>
+          <input
+            type="text"
+            id={HONEYPOT_FIELD}
+            name={HONEYPOT_FIELD}
+            tabIndex={-1}
+            autoComplete="off"
+            defaultValue=""
+          />
+        </div>
+        <input type="hidden" name={STARTED_AT_FIELD} value={startedAt} />
         <motion.div variants={itemVariants} className="relative">
           <input
             type="text"
@@ -132,6 +167,26 @@ const ContactForm = () => {
           </AnimatePresence>
         </motion.div>
 
+        {turnstileSiteKey && (
+          <motion.div variants={itemVariants} className="flex justify-end">
+            <TurnstileWidget siteKey={turnstileSiteKey} resetKey={state} />
+          </motion.div>
+        )}
+
+        <AnimatePresence mode="wait">
+          {state?.formError && (
+            <motion.p
+              variants={errorVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              className="font-openSans mt-1 text-sm text-error overflow-hidden text-center"
+              aria-live="polite"
+            >
+              {state.formError}
+            </motion.p>
+          )}
+        </AnimatePresence>
         <AnimatePresence mode="wait">
           {state?.success && (
             <motion.p

@@ -6,7 +6,7 @@ import { createNote } from "../actions";
 export default async function NewNotePage() {
   // Page-level auth guard — the layout is not a security boundary.
   const session = await auth();
-  if (!session) return null;
+  if (!session?.user) return null;
   return (
     <Container>
       <div className="py-8">
