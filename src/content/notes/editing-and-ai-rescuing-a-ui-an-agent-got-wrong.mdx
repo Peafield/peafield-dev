@@ -1,0 +1,64 @@
+---
+title: 'Editing and AI: rescuing a UI an agent got wrong'
+date: '2026-12-01'
+summary: >-
+  AI can write the code. Someone still has to decide whether it's any good. What
+  I learned from building an event templates tool with an AI agent, and why
+  being an editor turned out to be the useful part.
+tags:
+  - AI
+  - Web Dev
+  - Editing
+  - Creative Wrting
+draft: true
+---
+# Editing the AI: rescuing a UI an agent got wrong
+
+Before I was a software engineer, I was the managing editor of a literary magazine. Most of the job was taking a submission with good bones and making it say what it meant: cutting a paragraph to a sentence, a sentence to a phrase, and asking of every line whether the reader actually needed it.
+
+When I pivotted to become a product engineer in 2020, in I didn't expect that to become one of my most useful engineering skills. Then LLMs appeared.
+
+## The job
+
+At Built by Pixel, one of our clients runs advertising across football stadiums. Their team had to set up hundreds of competitions by hand, and each one meant a long run of clicks through the same screens. Most competitions were variations on a handful of patterns, so the fix was reusable event templates: set up the pattern once, then create new competitions from it in a few steps.
+
+I built the feature on my own, end to end: a Next.js front end and a Node.js back end. Like most of my work now, I built it with Claude Code. That means the first thing I write isn't code. It's the context: a CLAUDE.md file describing the project, its conventions and its constraints, and a written spec of what the feature should do. Then the agent drafts, and I review.
+
+## What the agent got wrong
+
+The back end came together well. The UI was a different story.
+
+The first version worked. Every option was there and every button did what it said. But it wasn't something a person would want to use. The layout was crowded, and almost every button came with its own explainer: two or three sentences telling you what it was about to do. It was practical, technically correct, and exhausting. It read like software written by something that had never had to use it.
+
+This is the kind of mistake AI makes most confidently no matter how well your context file is written. It's not a bug. The tests pass. It just isn't *good*, and nothing in the pipeline will tell you that.
+
+## Editing it
+
+So I treated it the way I'd treat a draft from a writer.
+
+**Cut the words.** Most of the explainer text could go. Where people genuinely needed help, I moved it into small popovers and rewrote it from a couple of sentences down to about five words: enough to gently orient someone, without making them read a manual to press a button.
+
+**Use what people already know.** Instead of inventing a new layout, I looked at how other parts of the client's app already worked and borrowed those patterns. People had already learned them, so the new feature felt familiar from the first click.
+
+**Sketch before you prompt.** When I wanted to change the structure, I drew simple layouts in Figma first. It was quicker than describing them in words, it made my thinking clear to the team, and it gave the agent, and me, a concrete target.
+
+Then I rebuilt the interface around those decisions.
+
+## What happened
+
+The client loved it straight away. Setting up a competition went from hours of clicking to a few minutes, and once it was in their hands there was very little feedback to act on. What feedback there was came through Jira and our regular meetings, and it was mostly small.
+
+The code the agent wrote was fine. What made the feature work were the decisions around it: what to cut, what to reuse, and what a person would actually feel when they used it.
+
+## What I took from it
+
+AI has made writing code cheap. It hasn't made judgement cheap. The scarce part of the job now looks a lot like editing:
+
+- **Write the brief well.** Good context and a clear spec make for a better first draft.
+- **Read the draft as the user would, not as the author.** Ask whether it's correct, maintainable and actually right for the person using it.
+- **Kill your darlings!** The agent will happily give you more. Often the best fix is less.
+- **Own the result.** "The AI wrote it" isn't an answer when a client is confused.
+
+I like working this way. Agents handle the volume, and I get to spend my time on what I've always enjoyed most: making something clear, useful and most importantly, human.
+
+*I'm a product engineer working in TypeScript, React, Next.js and Node, and I'm looking for my next role from January 2027. If you're building something where this kind of judgement matters, I'd love to hear from you: [peafield.dev/contact](https://peafield.dev/contact).*
